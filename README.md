@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/branding/obsidian-banner.svg" alt="SIEM AI GUARDIAN — Security operations and event correlation" width="100%"/>
+</p>
+
 # 🛡️ SIEM AI Guardian
 
 **Enterprise SIEM Platform with Multi-Rule Detection Engine & LLM Incident Analysis**
