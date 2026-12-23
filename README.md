@@ -1,20 +1,19 @@
 ﻿<p align="center">
-  <img src="assets/branding/banner.svg" alt="SIEM AI GUARDIAN â€” SECURITY OPERATIONS &amp; CORRELATION" width="100%"/>
+  <img src="assets/branding/banner.svg" alt="SIEM AI GUARDIAN — SECURITY OPERATIONS &amp; CORRELATION" width="100%"/>
 </p>
 
 <p align="center">
-  <a href="#problem-statement">Problem</a> Â·
-  <a href="#proposed-solution">Solution</a> Â·
-  <a href="#core-capabilities">Capabilities</a> Â·
-  <a href="#system-architecture">Architecture</a> Â·
-  <a href="#installation">Installation</a> Â·
-  <a href="#testing--evaluation">Testing</a> Â·
-  <a href="#security-considerations">Security</a>
+  <a href="#working-product-showcase">Demo</a> ·
+  <a href="#system-architecture-overview">Overview</a> ·
+  <a href="#system-architecture-overview">Architecture</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#api-reference">API</a> ·
+  <a href="#3-seed-test-security-data">Security</a>
 </p>
 
 ---
 
-**SIEM AI GUARDIAN** â€” Real-time log ingestion, 5 MITRE ATT&CK rules & LLM-assisted alert triage.
+**SIEM AI GUARDIAN** — Real-time log ingestion, 5 MITRE ATT&CK rules & LLM-assisted alert triage.
 
 ## Working Product Showcase
 
