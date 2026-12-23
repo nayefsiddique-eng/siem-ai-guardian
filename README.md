@@ -10,9 +10,25 @@
 [![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB.svg)](https://react.dev/)
 [![SQLAlchemy](https://img.shields.io/badge/ORM-Async%20SQLAlchemy-red.svg)](https://www.sqlalchemy.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **SIEM AI Guardian** is a full-stack Security Information and Event Management (SIEM) platform. It combines high-throughput log ingestion, a 5-rule MITRE ATT&CK threat detection engine, and Google Gemini AI incident analysis.
+
+---
+
+<!-- portfolio-project-index -->
+## Engineering at a glance
+
+*Security operations · Event correlation · Analyst decision support*
+
+| Ingest | Detect | Investigate |
+| :--- | :--- | :--- |
+| Normalize incoming security events into the backend. [Source](backend) | Correlate events with detection rules and ATT&CK mappings. [Source](backend) | Inspect alert context and analyst workflows in the dashboard. [Source](frontend) |
+
+**Explore the repository**
+
+[API source](backend) · [Dashboard source](frontend) · [Documentation](docs) · [Runnable scripts](scripts)
+
+**Verification and scope:** The backend regression suite uses disposable storage and synthetic events. The playbook approval workflow records decisions; it does not execute suggested commands.
 
 ---
 
@@ -165,7 +181,7 @@ siem-ai-guardian/
 
 ## 📜 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The README identifies the intended MIT license; a standalone license file is not included in this checkout. Confirm the applicable terms before redistribution.
 
 ### Backend regression tests
 
