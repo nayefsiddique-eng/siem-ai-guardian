@@ -1,196 +1,112 @@
-<p align="center">
-  <img src="docs/branding/obsidian-banner.svg" alt="SIEM AI GUARDIAN — Security operations and event correlation" width="100%"/>
+﻿<p align="center">
+  <img src="assets/branding/banner.svg" alt="SIEM AI GUARDIAN â€” SECURITY OPERATIONS &amp; CORRELATION" width="100%"/>
 </p>
 
-# 🛡️ SIEM AI Guardian
-
-**Enterprise SIEM Platform with Multi-Rule Detection Engine & LLM Incident Analysis**
-
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB.svg)](https://react.dev/)
-[![SQLAlchemy](https://img.shields.io/badge/ORM-Async%20SQLAlchemy-red.svg)](https://www.sqlalchemy.org/)
-
-**SIEM AI Guardian** is a full-stack Security Information and Event Management (SIEM) platform. It combines high-throughput log ingestion, a 5-rule MITRE ATT&CK threat detection engine, and Google Gemini AI incident analysis.
-
----
-
-<!-- portfolio-project-index -->
-## Engineering at a glance
-
-*Security operations · Event correlation · Analyst decision support*
-
-| Ingest | Detect | Investigate |
-| :--- | :--- | :--- |
-| Normalize incoming security events into the backend. [Source](backend) | Correlate events with detection rules and ATT&CK mappings. [Source](backend) | Inspect alert context and analyst workflows in the dashboard. [Source](frontend) |
-
-**Explore the repository**
-
-[API source](backend) · [Dashboard source](frontend) · [Documentation](docs) · [Runnable scripts](scripts)
-
-**Verification and scope:** The backend regression suite uses disposable storage and synthetic events. The playbook approval workflow records decisions; it does not execute suggested commands.
+<p align="center">
+  <a href="#problem-statement">Problem</a> Â·
+  <a href="#proposed-solution">Solution</a> Â·
+  <a href="#core-capabilities">Capabilities</a> Â·
+  <a href="#system-architecture">Architecture</a> Â·
+  <a href="#installation">Installation</a> Â·
+  <a href="#testing--evaluation">Testing</a> Â·
+  <a href="#security-considerations">Security</a>
+</p>
 
 ---
 
-## 📌 Architecture Pipeline
+**SIEM AI GUARDIAN** â€” Real-time log ingestion, 5 MITRE ATT&CK rules & LLM-assisted alert triage.
+
+## Working Product Showcase
+
+<p align="center">
+  <img src="assets/demos/demo.gif" alt="SIEM AI GUARDIAN Live Demonstration" width="92%"/>
+</p>
+
+| Api Docs | Mobile |
+| :---: | :---: |
+| ![Api Docs](assets/screenshots/api-docs.png) | ![Mobile](assets/screenshots/mobile.png) |
+
+| Overview |
+| :---: |
+| ![Overview](assets/screenshots/overview.png) |
+
+---
+
+## Problem Statement
+
+Small security teams struggle to correlate raw authentication, port-scan, and privilege-escalation events into actionable MITRE ATT&CK incidents.
+
+## Proposed Solution
+
+SIEM AI Guardian provides async FastAPI log ingestion (single and 1,000-event bulk), a 5-rule MITRE ATT&CK detection engine, tenant-isolated JWT sessions, human-approved response playbooks, and a React SOC console.
+
+---
+
+## Core Capabilities
+
+- Single and 1,000-event bulk JSON log ingestion via FastAPI and Async SQLAlchemy
+- 5 MITRE ATT&CK rules: Brute Force (`T1110`), Port Scan (`T1046`), C2 IP (`T1071`), After-Hours (`T1078`), PrivEsc (`T1068`)
+- Tenant-isolated bearer JWT authentication and analyst/administrator RBAC
+- Optional Gemini AI incident summarization and PDF report export
+
+---
+
+## System Architecture
+
+<p align="center">
+  <img src="docs/architecture/system-architecture.svg" alt="SIEM AI GUARDIAN System Architecture" width="100%"/>
+</p>
 
 ```mermaid
-flowchart TB
-    subgraph Log Sources["Log Ingestion"]
-        API[API Log Collector / Ingest Script]
-    end
-
-    subgraph Backend["FastAPI Backend Engine"]
-        Ingest[Log Ingestion Router]
-        Engine[Detection Engine - 5 Rules]
-        DB[(SQLite / PostgreSQL via Async SQLAlchemy)]
-        Gemini[Gemini AI Analysis Service]
-    end
-
-    subgraph Frontend["React Dashboard"]
-        UI[Live Log Stream & Alert Console]
-    end
-
-    API --> Ingest --> DB
-    Ingest --> Engine
-    Engine -->|Trigger Alert| DB
-    DB --> Gemini --> UI
+flowchart LR
+  Ingest[/api/logs/ingest] --> Engine[5-Rule ATT&CK Engine]
+  Ingest --> DB[(Async SQLAlchemy DB)]
+  Engine --> DB --> Triage[Gemini Triage & Playbooks]
+  Triage --> React[Sentinel-Ops React UI]
 ```
 
 ---
 
-## 🛡️ Detection Engine & MITRE ATT&CK Rules
+## Technology Stack
 
-| Rule Name | Trigger Threshold | Severity | MITRE Tactic / Technique |
-|---|---|:---:|---|
-| **Brute Force Detection** | `>= 5` failed logins within 60s from same IP | HIGH | Credential Access / T1110 |
-| **Port Scan Detection** | `>= 10` distinct ports probed within 30s | MEDIUM | Discovery / T1046 |
-| **Threat Intel Match** | Source IP matches known malicious IP blacklist | HIGH | Command and Control / T1071 |
-| **After-Hours Login** | Successful authentication between 22:00–06:00 UTC | LOW | Defense Evasion / T1078 |
-| **Privilege Escalation** | `sudo` or `su root` execution keywords in log message | CRITICAL | Privilege Escalation / T1068 |
+Python 3.10+, FastAPI, Async SQLAlchemy, React, Vite, Pytest
 
 ---
 
-## 🚀 Quickstart
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- Optional: Gemini API key for AI incident analysis ([Get free key](https://aistudio.google.com/app/apikey))
-
-### 1. Backend Setup
+## Installation
 
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Create virtual environment
-python -m venv venv
-# On Windows:
-.\venv\Scripts\Activate.ps1
-# On Linux/macOS:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment variables
-cp .env.example .env
-# Optionally set GEMINI_API_KEY for AI analysis.
-
-# Run FastAPI backend server
+git clone https://github.com/nayefsiddique-eng/siem-ai-guardian.git
+cd siem-ai-guardian/backend && pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
-*API interactive documentation available at `http://localhost:8000/docs`.*
-
-The sample configuration runs a local SQLite database. With `DEBUG=true` and no
-configured JWT key, each process generates its own key and issued sessions
-expire on restart. Generate a stable secret with
-`python -c "import secrets; print(secrets.token_urlsafe(48))"` and set
-`JWT_SECRET_KEY` privately when running multiple workers or with `DEBUG=false`.
-Rotating the key invalidates existing sessions.
-
-The existing telemetry store is shared within one deployment. Provision a
-tenant while the server is bound to localhost, then set `TELEMETRY_TENANT_ID`
-to that existing tenant ID and set `DEBUG=false` before accepting traffic.
-Telemetry routes require a bearer token for a member of that active tenant.
-Ingestion clients also need a token. Running with `DEBUG=true` and leaving the
-tenant unset enables the original local demo mode. Use separate databases and
-deployments for separate telemetry tenants.
-
-### 2. Frontend Setup
-
-```bash
-# Navigate to frontend directory
-cd frontend
-
-# Install dependencies & launch Vite dev server
-npm install
-npm run dev
-```
-*Access Web Security Dashboard at `http://localhost:5173`.*
-
-### 3. Seed Test Security Data
-
-```powershell
-# Run PowerShell test seed script (requires backend running)
-.\scripts\seed_test_data.ps1
+# Frontend: cd ../frontend && npm install && npm run dev
 ```
 
-Generates synthetic telemetry triggering brute force attacks, port scans, privilege escalations, and normal baseline events.
+See [`.env.example`](backend/.env.example) for required environment variables and [`CONTRIBUTING.md`](CONTRIBUTING.md) for development guidelines.
+
+## API & Interactive Documentation
+
+When running locally, interactive OpenAPI / Swagger documentation is served at `http://127.0.0.1:8000/docs`.
 
 ---
 
-## 🌐 API Reference
+## Testing & Evaluation
 
-### Log Ingestion & Querying
-- `POST /api/logs/ingest`: Ingests a single JSON log event.
-- `POST /api/logs/ingest/bulk`: Bulk ingest up to 1,000 log events.
-- `GET /api/logs`: Filterable log stream query endpoint.
-
-### Alert Management & AI Analysis
-- `GET /api/alerts`: List active security alerts.
-- `GET /api/alerts/{id}`: Detailed alert metadata and correlated events.
-- `PATCH /api/alerts/{id}`: Update alert triage status (`open`, `investigating`, `resolved`, `false_positive`).
-- `POST /api/alerts/{id}/analyze`: Triggers automated Gemini AI incident analysis & remediation advice.
+- **Backend Regression:** `cd backend && python -m pytest -q` exercises normalized JSON telemetry, rule/correlation alerts, ATT&CK mapping, playbook approval, and PDF export.
 
 ---
 
-## 📁 Repository Structure
+## Security Considerations
 
-```
-siem-ai-guardian/
-├── backend/
-│   ├── main.py                   # App entrypoint
-│   ├── requirements.txt
-│   └── app/
-│       ├── api/                  # Log ingestion, alerts, and AI endpoints
-│       ├── core/                 # App configuration & async DB connection
-│       ├── models/               # SQLAlchemy DB models (LogEntry, Alert)
-│       └── services/             # Detection engine & Gemini AI service
-├── frontend/
-│   ├── src/                      # React UI, hooks, and security components
-│   ├── package.json
-│   └── vite.config.js
-├── scripts/
-│   └── seed_test_data.ps1        # Test log generator script
-└── README.md
-```
+Set a private `JWT_SECRET_KEY` and `TELEMETRY_TENANT_ID` with `DEBUG=false` before exposing beyond localhost. Playbook approval records decisions without executing shell commands.
 
----
+See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and disclosure practices.
 
-## 📜 License
+## Known Limitations
 
-The README identifies the intended MIT license; a standalone license file is not included in this checkout. Confirm the applicable terms before redistribution.
+SQLite default storage is intended for single-node evaluation; high-volume production ingestion requires PostgreSQL.
 
-### Backend regression tests
+## Roadmap
 
-From `backend/`, run `python -m pip install -r requirements-dev.txt` and
-`python -m pytest -q`. The test suite uses disposable SQLite storage and
-synthetic events.
-
-The disposable SOC regression exercises normalized JSON telemetry, rule and
-correlation alerts, ATT&CK mapping, investigation updates, playbook approval,
-and PDF export. Playbooks record decisions in memory. The approval route does
-not execute the suggested commands. Analyst and administrator roles can
-change alert and playbook state in configured-tenant mode.
+- Syslog/CEF UDP & TLS collector
+- Sigma rule YAML import compatibility

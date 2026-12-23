@@ -24,3 +24,7 @@ backend/compliance_new.py
 
 # Misc
 src/.gitignore
+*.sqlite3
+.venv/
+*.egg-info/
+temp.txt
